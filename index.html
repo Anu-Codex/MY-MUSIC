@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundStream — Free Ad-Free Music</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hidden HTML5 Audio Engine -->
+  <audio id="audio-player" preload="metadata"></audio>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" class="brand-icon" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span>SoundStream</span>
+      </div>
+
+      <nav class="nav-menu">
+        <button id="nav-home" class="nav-btn active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          </svg>
+          Home
+        </button>
+        <button id="nav-search" class="nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Search
+        </button>
+        <button id="nav-liked" class="nav-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="heart-accent">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          Liked Songs (<span id="liked-count">0</span>)
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        Powered by Audius Network • 100% Ad-Free
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <form id="search-form" class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search songs, artists, remixes..."
+            autocomplete="off"
+          />
+        </form>
+
+        <!-- Mobile Tabs -->
+        <div class="mobile-nav">
+          <button id="mob-home" class="mob-btn active">Trending</button>
+          <button id="mob-liked" class="mob-btn">Liked (<span id="mob-liked-count">0</span>)</button>
+        </div>
+      </header>
+
+      <!-- Genre Pills -->
+      <div id="genre-bar" class="genre-bar"></div>
+
+      <!-- Heading -->
+      <h1 id="section-title" class="section-title">Trending Now</h1>
+
+      <!-- Tracks Grid -->
+      <div id="tracks-grid" class="tracks-grid"></div>
+    </main>
+  </div>
+
+  <!-- Sticky Bottom Player Bar -->
+  <footer class="player-bar">
+    <!-- Left: Current Track -->
+    <div class="player-left">
+      <img id="player-art" class="player-art hidden" src="" alt="Album Art" />
+      <div id="player-placeholder" class="player-art-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+      <div class="player-meta">
+        <div id="player-title" class="player-title">Select a track</div>
+        <div id="player-artist" class="player-artist">Ready to play</div>
+      </div>
+      <button id="player-like-btn" class="icon-btn hidden" title="Like">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Center: Controls & Seek -->
+    <div class="player-center">
+      <div class="controls">
+        <button id="btn-shuffle" class="icon-btn" title="Shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+        </button>
+
+        <button id="btn-prev" class="icon-btn" title="Previous">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="19 20 9 12 19 4 19 20"></polygon>
+            <rect x="5" y="4" width="2" height="16"></rect>
+          </svg>
+        </button>
+
+        <button id="btn-play" class="play-circle-btn" title="Play / Pause" disabled>
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+
+        <button id="btn-next" class="icon-btn" title="Next">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <rect x="17" y="4" width="2" height="16"></rect>
+          </svg>
+        </button>
+
+        <button id="btn-repeat" class="icon-btn" title="Repeat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="17 1 21 5 17 9"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 23 3 19 7 15"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="progress-wrapper">
+        <span id="current-time">0:00</span>
+        <input id="seek-bar" type="range" min="0" max="100" value="0" />
+        <span id="total-time">0:00</span>
+      </div>
+    </div>
+
+    <!-- Right: Volume -->
+    <div class="player-right">
+      <button id="btn-mute" class="icon-btn" title="Mute">
+        <svg id="icon-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-muted" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+      <input id="volume-bar" type="range" min="0" max="1" step="0.01" value="0.8" />
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+  </html>
